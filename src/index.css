@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Sacred devotional color palette */
+    --background: 48 100% 93%; /* Cream */
+    --foreground: 345 40% 20%; /* Deep brown */
+
+    --card: 48 100% 98%;
+    --card-foreground: 345 40% 20%;
+
+    --popover: 48 100% 98%;
+    --popover-foreground: 345 40% 20%;
+
+    --primary: 43 62% 53%; /* Sacred golden */
+    --primary-foreground: 48 100% 98%;
+
+    --secondary: 28 86% 67%; /* Warm saffron */
+    --secondary-foreground: 345 40% 20%;
+
+    --muted: 48 40% 88%;
+    --muted-foreground: 345 20% 45%;
+
+    --accent: 28 86% 67%; /* Saffron accent */
+    --accent-foreground: 345 40% 20%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 48 100% 98%;
+
+    --border: 43 30% 85%;
+    --input: 43 30% 90%;
+    --ring: 43 62% 53%;
+
+    --radius: 0.75rem;
+
+    /* Custom devotional tokens */
+    --burgundy: 345 97% 25%; /* Deep burgundy */
+    --golden-glow: 43 80% 65%;
+    --temple-gold: 43 62% 53%;
+    --sacred-cream: 48 100% 93%;
+    --diya-orange: 28 86% 67%;
+
+    /* Gradients */
+    --gradient-sacred: linear-gradient(135deg, hsl(43 62% 53%), hsl(28 86% 67%));
+    --gradient-temple: linear-gradient(180deg, hsl(48 100% 98%), hsl(48 100% 93%));
+    --gradient-sunset: linear-gradient(135deg, hsl(28 86% 67%), hsl(43 80% 65%));
+
+    /* Shadows */
+    --shadow-golden: 0 10px 30px -10px hsl(43 62% 53% / 0.3);
+    --shadow-warm: 0 4px 20px -4px hsl(28 86% 67% / 0.2);
+    --shadow-deep: 0 20px 50px -10px hsl(345 40% 20% / 0.1);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    --background: 345 30% 8%;
+    --foreground: 48 100% 93%;
+
+    --card: 345 30% 12%;
+    --card-foreground: 48 100% 93%;
+
+    --popover: 345 30% 12%;
+    --popover-foreground: 48 100% 93%;
+
+    --primary: 43 62% 53%;
+    --primary-foreground: 345 30% 8%;
+
+    --secondary: 28 86% 67%;
+    --secondary-foreground: 345 30% 8%;
+
+    --muted: 345 20% 20%;
+    --muted-foreground: 48 40% 70%;
+
+    --accent: 28 86% 67%;
+    --accent-foreground: 345 30% 8%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 48 100% 93%;
+
+    --border: 345 20% 25%;
+    --input: 345 20% 25%;
+    --ring: 43 62% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Lato', 'Open Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-sacred);
+  }
+
+  .shadow-golden {
+    box-shadow: var(--shadow-golden);
+  }
+
+  .shadow-warm {
+    box-shadow: var(--shadow-warm);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+
+  .glow-golden {
+    box-shadow: 0 0 20px hsl(43 62% 53% / 0.4);
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
+  }
+
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 10px hsl(43 62% 53% / 0.3); }
+    50% { box-shadow: 0 0 25px hsl(43 62% 53% / 0.6); }
+  }
+}
